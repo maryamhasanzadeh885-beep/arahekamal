@@ -1,70 +1,63 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رزوی نوبت - راه کمال</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>درخواست نوبت | راه کمال</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <!-- Fixed Client Navbar -->
-    <nav class="navbar client-nav">
-        <div class="logo">راه کمال</div>
-        <a href="javascript:history.back()" class="btn-back">بازگشت</a>
-    </nav>
-
-    <main class="booking-main">
-        <!-- Header Info -->
-        <div class="booking-header">
-            <h1>رزرو نوبت جدید</h1>
-            <p>لطفاً مشاور و زمان مناسب را انتخاب کنید</p>
+  <nav class="navbar client-nav">
+    <a class="logo" href="index.html">راه کمال</a>
+    <a href="index.html" class="btn-back">بازگشت</a>
+  </nav>
+  <main class="section booking-page">
+    <div class="container">
+      <div class="section-header">
+        <h1>درخواست نوبت</h1>
+        <p>مشاور و زمان موردنظر خود را انتخاب کنید.</p>
+      </div>
+      <form class="booking-form" id="booking-form">
+        <div class="form-group">
+          <label for="counselor-select">مشاور</label>
+          <select id="counselor-select" name="counselor" required>
+            <option value="">انتخاب مشاور</option>
+            <option value="amin-beshkar">دکتر امین بشکار</option>
+            <option value="farzaneh-jafari">دکتر فرزانه جعفری</option>
+          </select>
         </div>
-
-        <!-- Selection Form -->
-        <div class="booking-card">
-            <form action="#" class="booking-form">
-                <div class="form-group">
-                    <label for="counselor-select">مشاور مورد علاقه</label>
-                    <select id="counselor-select" dir="ltr">
-                        <option value="" disabled selected>مشاور را انتخاب کنید</option>
-                        <option value="dr-nabavi">دکتر نبوی - مشاور'Orléans</option>
-                        <option value="dr-aminpour">دکتر Aminpour -.child Psychologist</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="date-select">تاریخ مراجعه</label>
-                    <input type="date" id="date-select" dir="ltr" min="today">
-                </div>
-
-                <div class="form-group">
-                    <label for="time-select"> ساعت رزرو</label>
-                    <select id="time-select" dir="ltr">
-                        <option value="" disabled selected>ساعت را انتخاب کنید</option>
-                        <option value="09:00">۰۹:۰۰</option>
-                        <option value="10:00">۱۰:۰۰</option>
-                        <option value="14:00">۱۴:۰۰</option>
-                        <option value="16:00">۱۶:۰۰</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="btn-book-full">ثبت رزرو نهایی</button>
-            </form>
-
-            <div class="booking-reminder">
-                *Slugava loya ۲۴ ساعت قبل امکان لغو یا تغییر دارد.
-                * ساعت رزرو پس از ثبت azon حذف می‌شود.
-            </div>
+        <div class="form-group">
+          <label for="date-select">تاریخ پیشنهادی</label>
+          <input type="date" id="date-select" name="date" required>
         </div>
-    </main>
-
-    <!-- Simple Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p>راه کمال - شعبه مجوز viewing</p>
+        <div class="form-group">
+          <label for="time-select">ساعت پیشنهادی</label>
+          <select id="time-select" name="time" required>
+            <option value="">انتخاب ساعت</option>
+            <option value="09:00">۰۹:۰۰</option>
+            <option value="10:00">۱۰:۰۰</option>
+            <option value="11:00">۱۱:۰۰</option>
+            <option value="14:00">۱۴:۰۰</option>
+            <option value="15:00">۱۵:۰۰</option>
+            <option value="16:00">۱۶:۰۰</option>
+          </select>
         </div>
-    </footer>
-
+        <button type="submit" class="btn-book">بررسی درخواست</button>
+        <p class="form-note" id="booking-message" role="status">این صفحه فعلاً نمایشی است؛ زمان‌های آزاد از تقویم مرکز دریافت نمی‌شوند و هیچ نوبتی ثبت نخواهد شد.</p>
+      </form>
+      <p class="booking-reminder">برای هماهنگی و ثبت قطعی نوبت، با مرکز راه کمال تماس بگیرید: <a href="tel:09160987841">۰۹۱۶۰۹۸۷۸۴۱</a></p>
+    </div>
+  </main>
+  <footer><div class="footer-content"><div class="footer-logo">راه کمال</div><p>مرکز مشاوره و روان‌شناسی راه کمال</p></div></footer>
+  <script>
+    const dateInput = document.getElementById('date-select');
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateInput.min = localToday;
+    document.getElementById('booking-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.getElementById('booking-message').textContent = 'درخواست شما در این نسخه ثبت نشده است؛ برای رزرو قطعی لطفاً با شماره مرکز تماس بگیرید.';
+    });
+  </script>
 </body>
 </html>
