@@ -644,3 +644,57 @@ footer {
         padding: 2rem 1rem;
     }
 }
+
+/* اصلاحات تکمیلی رابط کاربری */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.navbar .logo { white-space: nowrap; }
+.nav-links { align-items: center; flex-wrap: wrap; }
+.container { width: min(1100px, 100%); margin: 0 auto; }
+.hero { min-height: 430px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.hero-content { margin: 0; }
+.hero-image { flex: 0 0 260px; margin: 0; }
+.hero-image .placeholder-box {
+  width: 220px; height: 220px; border-radius: 48% 52% 58% 42%;
+  background: #e4eee8; color: var(--main-color); font-weight: 700;
+}
+.values-list { flex-wrap: wrap; }
+.values-list li { display: flex; align-items: center; gap: .45rem; }
+.counselor-card { min-height: 130px; }
+.counselor-info { padding: 1.5rem; }
+.contact-grid { align-items: start; }
+.contact-info a { color: #fff; }
+.contact-form { background: rgba(255,255,255,.12); padding: 1.5rem; border-radius: 14px; }
+.login-panel { max-width: 650px; margin: 2rem auto; }
+.login-panel .section-header h1 { font-size: 2rem; }
+.booking-page { padding-top: 8rem; }
+.booking-page .booking-form, .login-panel .booking-form { max-width: 650px; }
+.booking-form .form-note, .form-note {
+  display: block; margin-top: 1rem; color: #6a6a6a; font-size: .9rem; line-height: 1.9;
+}
+.booking-reminder { max-width: 650px; margin: 1.5rem auto; line-height: 2; }
+.booking-reminder a { color: var(--main-color); font-weight: 700; }
+.btn-back { display: inline-block; padding: .5rem 1rem; border: 1px solid var(--main-color); border-radius: 20px; }
+footer .footer-content { flex-wrap: wrap; gap: 1rem; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--highlight-color); outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .navbar { padding: 1rem; }
+  .navbar .nav-links { display: none; }
+  .hero { flex-direction: column; align-items: stretch; padding-top: 8rem; }
+  .hero-image { display: none; }
+}
+@media (max-width: 600px) {
+  .auth-buttons { gap: .4rem; }
+  .btn-login, .btn-register { padding: .45rem .7rem; font-size: .75rem; }
+  .hero h1 { font-size: 2rem; }
+  .hero p { font-size: 1rem; }
+  .section-header h2 { font-size: 1.8rem; }
+  .values-list { flex-direction: column; }
+  .footer-content { flex-direction: column; text-align: center; }
+}
