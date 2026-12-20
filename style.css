@@ -1,0 +1,646 @@
+/* ========================================
+   Global Styles & Variables
+   ======================================== */
+:root {
+    --bg-color: #FAF7F1;
+    --main-color: #3F7D6A;
+    --text-color: #1E2A44;
+    --accent-color: #C9B8E6;
+    --highlight-color: #C7A35A;
+    --white: #FFFFFF;
+    --shadow-sm: 0 2px 5px rgba(0,0,0,0.05);
+    --shadow-md: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+    direction: rtl;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Remove default list styles */
+ul { list-style: none; }
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+/* ========================================
+   Navigation
+   ======================================== */
+.navbar {
+    background-color: var(--white);
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow-sm);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    direction: rtl;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--main-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--main-color);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-login, .btn-register {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.btn-login {
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--main-color);
+}
+
+.btn-login:hover {
+    background: var(--main-color);
+    color: var(--white);
+}
+
+.btn-register {
+    background: var(--main-color);
+    color: var(--white);
+}
+
+.btn-register:hover {
+    background: var(--highlight-color);
+    color: var(--white);
+}
+
+/* ========================================
+   Hero Section
+   ======================================== */
+.hero {
+    background: linear-gradient(135deg, var(--bg-color) 0%, #E8E4DF 100%);
+    padding: 8rem 2rem 4rem;
+    direction: rtl;
+    direction: rtl;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: right;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: var(--main-color);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 2rem;
+    max-width: 600px;
+}
+
+.hero-buttons .btn-primary, .hero-buttons .btn-secondary {
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    margin-right: 1rem;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--main-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--highlight-color);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--main-color);
+    border: 1px solid var(--main-color);
+}
+
+.btn-secondary:hover {
+    background: var(--highlight-color);
+    color: var(--white);
+}
+
+.hero-image {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.placeholder-box {
+    background: #CCC;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 2rem;
+}
+
+/* ========================================
+   Sections
+   ======================================== */
+.section {
+    padding: 4rem 2rem;
+    direction: rtl;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    color: var(--main-color);
+    margin-bottom: 0.5rem;
+}
+
+.section-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   About Section
+   ======================================== */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.about-text p {
+    margin-bottom: 1rem;
+    text-align: right;
+}
+
+.values-list {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.value-icon {
+    width: 20px;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.about-img .placeholder-box {
+    width: 150px;
+    height: 150px;
+}
+
+/* ========================================
+   Services Section
+   ======================================== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+    text-align: right;
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--bg-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.service-card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.service-card p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   Counselors Section
+   ======================================== */
+.counselors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.counselor-card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    direction: rtl;
+    text-align: right;
+}
+
+.counselor-card .counselor-img {
+    height: 200px;
+    background: #eee;
+    position: relative;
+}
+
+.counselor-info {
+    padding: 1.5rem;
+}
+
+.counselor-info h3 {
+    margin-bottom: 0.25rem;
+}
+
+.counselor-info p {
+    color: var(--main-color);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.rating {
+    color: var(--highlight-color);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+}
+
+.btn-mini {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    background: var(--highlight-color);
+    color: var(--white);
+    border-radius: 10px;
+    font-size: 0.75rem;
+}
+
+/* ========================================
+   Booking Section
+   ======================================== */
+.booking-section {
+    direction: rtl;
+}
+
+.booking-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    direction: rtl;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    direction: rtl;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    direction: rtl;
+}
+
+.form-group select, .form-group input {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    direction: rtl;
+}
+
+.btn-book {
+    width: 100%;
+    padding: 1rem;
+    background: var(--main-color);
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-book:hover {
+    background: var(--highlight-color);
+}
+
+/* ========================================
+   Academy Section
+   ======================================== */
+.academy-section {
+    direction: rtl;
+}
+
+.academy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.academy-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+    direction: rtl;
+    text-align: right;
+}
+
+.academy-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--main-color);
+    color: var(--white);
+    padding: 0.3rem 0.6rem;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.academy-card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.academy-card p {
+    color: #666;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.academy-card .price {
+    color: var(--main-color);
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: block;
+}
+
+/* ========================================
+   Articles Section
+   ======================================== */
+.articles-section {
+    direction: rtl;
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.article-card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    direction: rtl;
+    text-align: right;
+}
+
+.article-card h3 {
+    padding: 1rem;
+    color: var(--main-color);
+    border-bottom: 1px solid #eee;
+}
+
+.article-card p {
+    padding: 0 1rem 1rem;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.article-card .meta {
+    padding: 0 1rem 1rem;
+    color: #888;
+    font-size: 0.8rem;
+}
+
+/* ========================================
+   Contact Section
+   ======================================== */
+.contact-section {
+    background: var(--main-color);
+    color: var(--white);
+    direction: rtl;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.contact-info h3 {
+    margin-bottom: 1.5rem;
+}
+
+.contact-info p {
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+.contact-info a {
+    color: var(--highlight-color);
+    text-decoration: underline;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icon {
+    width: 30px;
+    height: 30px;
+    background: var(--highlight-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 1rem;
+}
+
+.contact-form {
+    direction: rtl;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: none;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 1rem;
+    background: var(--highlight-color);
+    color: var(--white);
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+footer {
+    background: #1E2A44;
+    color: #ccc;
+    padding: 2rem;
+    direction: rtl;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--highlight-color);
+}
+
+.footer-links a {
+    color: #888;
+    margin-left: 1rem;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--highlight-color);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .section {
+        padding: 2rem 1rem;
+    }
+}

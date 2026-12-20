@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رزوی نوبت - راه کمال</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fixed Client Navbar -->
+    <nav class="navbar client-nav">
+        <div class="logo">راه کمال</div>
+        <a href="javascript:history.back()" class="btn-back">بازگشت</a>
+    </nav>
+
+    <main class="booking-main">
+        <!-- Header Info -->
+        <div class="booking-header">
+            <h1>رزرو نوبت جدید</h1>
+            <p>لطفاً مشاور و زمان مناسب را انتخاب کنید</p>
+        </div>
+
+        <!-- Selection Form -->
+        <div class="booking-card">
+            <form action="#" class="booking-form">
+                <div class="form-group">
+                    <label for="counselor-select">مشاور مورد علاقه</label>
+                    <select id="counselor-select" dir="ltr">
+                        <option value="" disabled selected>مشاور را انتخاب کنید</option>
+                        <option value="dr-nabavi">دکتر نبوی - مشاور'Orléans</option>
+                        <option value="dr-aminpour">دکتر Aminpour -.child Psychologist</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date-select">تاریخ مراجعه</label>
+                    <input type="date" id="date-select" dir="ltr" min="today">
+                </div>
+
+                <div class="form-group">
+                    <label for="time-select"> ساعت رزرو</label>
+                    <select id="time-select" dir="ltr">
+                        <option value="" disabled selected>ساعت را انتخاب کنید</option>
+                        <option value="09:00">۰۹:۰۰</option>
+                        <option value="10:00">۱۰:۰۰</option>
+                        <option value="14:00">۱۴:۰۰</option>
+                        <option value="16:00">۱۶:۰۰</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-book-full">ثبت رزرو نهایی</button>
+            </form>
+
+            <div class="booking-reminder">
+                *Slugava loya ۲۴ ساعت قبل امکان لغو یا تغییر دارد.
+                * ساعت رزرو پس از ثبت azon حذف می‌شود.
+            </div>
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>راه کمال - شعبه مجوز viewing</p>
+        </div>
+    </footer>
+
+</body>
+</html>

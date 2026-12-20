@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100" viewBox="0 0 300 100">
+  <!-- رنگ سبز اصلی -->
+  <rect width="300" height="100" fill="#3F7D6A"/>
+  <!-- خط طلایی kształ (path) نماد مسیر پیشرفت -->
+  <path d="M20 50 Q150 10, 280 50" stroke="#C7A35A" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- متن لوگوی مرکزی -->
+  <text x="150" y="80" font-family="Vazirmatn, Tahoma, sans-serif" font-size="50" fill="#FFFFFF" text-anchor="middle" font-weight="bold">راه کمال</text>
+</svg>
